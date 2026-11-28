@@ -27,27 +27,27 @@
     {
         "role": "helper",
         "name": "Stainius",
-        "link": "https://www.youtube.com/@Prometheus_Alt"
-    },
-    {
-        "role": "trial",
-        "name": "<< List Helper >>",
-        "link": "https://youtube.com/@The.LCList"
+        "link": "https://www.youtube.com/@The.LCList"
     }, 
     {
         "role": "Spider",
         "name": "DiamantSpider",
-        "link": "https://www.youtube.com/@Prometheus_Alt"
+        "link": "https://www.youtube.com/@DiamantSpider"
     }, 
     {
         "role": "trial",
+        "name": "<< List Helper >>",
+        "link": "https://youtube.com/@The.LCList"
+    },
+    {
+        "role": "trial",
         "name": "FlameWall",
-        "link": "https://www.youtube.com/@Prometheus_Alt"
+        "link": "https://www.youtube.com/@The.LCList"
     }, 
     {
         "role": "trial",
         "name": "CeeCeeNinja",
-        "link": "https://www.youtube.com/@Prometheus_Alt"
+        "link": "https://www.youtube.com/@The.LCList"
     },
     {
         "role": "dev",
@@ -56,7 +56,7 @@
     },
     {
         "role": "dev",
-        "name": "CeeCeeNinja",
-        "link": "https://www.youtube.com/@Prometheus_Alt"
+        "name": "NoXale",
+        "link": "https://www.youtube.com/@NoXale1"
     }
 ]
