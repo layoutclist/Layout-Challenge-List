@@ -9,10 +9,16 @@
     "password": "Not Copyable",
     "records": [
         {
-            "user": "LCL",
-            "link": "LCL",
+            "user": "NoXale",
+            "link": "https://youtu.be/r7EMyuKONFk",
             "percent": 100,
-            "hz": 999
+            "hz": 6
+        }
+         {
+            "user": "frozystaysfrozen",
+            "link": "https://youtu.be/bZhQZZL-s4o",
+            "percent": 64,
+            "hz": 0
         }
     ]
 }
