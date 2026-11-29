@@ -1,0 +1,18 @@
+{
+    "id": 152896686,
+    "name": "A Grandma",
+    "author": "Featured",
+    "creators": ["Lightradiance"],
+    "verifier": "DiamantSpider",
+    "verification": "https://youtu.be/w1kRqTfNqTw",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 1E+1000
+        }
+    ]
+}
