@@ -1,0 +1,18 @@
+{
+    "id": 153261613,
+    "name": "Harvey",
+    "author": "Featured",
+    "creators": ["Lightradiance"],
+    "verifier": "IHATETHISSTUPID",
+    "verification": "https://youtu.be/2wg-38cdS3M",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
