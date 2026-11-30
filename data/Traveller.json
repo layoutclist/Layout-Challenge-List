@@ -1,0 +1,18 @@
+{
+    "id": 153092023,
+    "name": "Traveller",
+    "author": "Rated",
+    "creators": ["IHATETHISSTUPID"],
+    "verifier": "IHATETHISSTUPID",
+    "verification": "https://youtu.be/NqvZfZMWIbw",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
