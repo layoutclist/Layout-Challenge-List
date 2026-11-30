@@ -25,6 +25,12 @@
             "link": "https://youtu.be/bZhQZZL-s4o",
             "percent": 64,
             "hz": 0
+        }, 
+        {
+            "user": "Vysi",
+            "link": "Screenshared",
+            "percent": 100,
+            "hz": 10
         }
     ]
 }
