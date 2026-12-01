@@ -13,6 +13,12 @@
             "link": "https://youtu.be/tMVhQpjEmqI",
             "percent": 100,
             "hz": 9
+        }, 
+        {
+            "user": "Lightradiance",
+            "link": "Screenshared",
+            "percent": 100,
+            "hz": -1e+10000
         }
     ]
 }
