@@ -37,6 +37,18 @@
             "link": "Screenshared",
             "percent": 100,
             "hz": 6
+        }, 
+        {
+            "user": "lightradiance",
+            "link": "Screenshared",
+            "percent": 100,
+            "hz": 10
+        }, 
+        {
+            "user": "BlueST_2S",
+            "link": "Screenshared",
+            "percent": 100,
+            "hz": 7.5
         }
     ]
 }
