@@ -25,6 +25,12 @@
             "link": "Screenshared",
             "percent": 100,
             "hz": 4
+        }, 
+        {
+            "user": "Lightradiance",
+            "link": "Screenshared",
+            "percent": 100,
+            "hz": -20000
         }
     ]
 }
