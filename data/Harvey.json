@@ -8,6 +8,12 @@
     "percentToQualify": 50,
     "password": "Not Copyable",
     "records": [
+                {
+            "user": "DiamantSpider",
+            "link": "https://youtu.be/nSLsZcwFtU4",
+            "percent": 100,
+            "hz": 7
+        },
         {
             "user": "Lightradiance",
             "link": "LCL",
