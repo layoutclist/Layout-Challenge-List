@@ -1,0 +1,18 @@
+{
+    "id": 153261613,
+    "name": "Momentaneo",
+    "author": "Epic",
+    "creators": ["Lightradiance"],
+    "verifier": "DiamantSpider",
+    "verification": "https://youtu.be/R4My3LnPhnM",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+                {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999.1
+        }
+    ]
+}
