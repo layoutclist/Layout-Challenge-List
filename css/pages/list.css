@@ -21,9 +21,9 @@
     width: 100%;
 }
 .page-list .list .level button {
-    /* Changed to a linear gradient background */
-    background: linear-gradient(135deg, var(--color-background), var(--color-background-hover));
-    color: var(--color-on-background);
+    /* Gradient using #85abcc towards #1b1e21 */
+    background: linear-gradient(135deg, #85abcc, #1b1e21);
+    color: #ffffff;
     border: none;
     border-radius: 0.5rem;
     padding: 1rem;
@@ -38,14 +38,14 @@
     text-decoration: line-through;
 }
 .page-list .list .level button:hover {
-    /* Updated hover state with a dynamic gradient shift */
-    background: linear-gradient(135deg, var(--color-background-hover), var(--color-background));
-    color: var(--color-on-background-hover);
+    /* Flipped gradient on hover for a dynamic effect */
+    background: linear-gradient(135deg, #1b1e21, #85abcc);
+    color: #ffffff;
 }
 .page-list .list .level.active button {
-    /* Updated active state with a primary color gradient */
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container, var(--color-primary)));
-    color: var(--color-on-primary);
+    /* Active state gradient */
+    background: linear-gradient(135deg, #85abcc, #1b1e21);
+    color: #ffffff;
 }
 .page-list .level-container .level {
     display: flex;
@@ -110,8 +110,8 @@
 .page-list .meta .errors .error {
     padding: 1rem;
     /* Error box background gradient */
-    background: linear-gradient(135deg, var(--color-error), var(--color-error-container, var(--color-error)));
-    color: var(--color-on-error);
+    background: linear-gradient(135deg, #85abcc, #1b1e21);
+    color: #ffffff;
     border-radius: 0.5rem;
 }
 .page-list .meta .editors {
