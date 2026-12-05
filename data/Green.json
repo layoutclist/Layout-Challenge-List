@@ -31,6 +31,12 @@
             "link": "Screenshared",
             "percent": 100,
             "hz": 7.5
+        }, 
+        {
+            "user": "NoXale",
+            "link": "https://www.youtube.com/watch?v=3UuHUUTmSCk",
+            "percent": 100,
+            "hz": 10
         }
     ]
 }
