@@ -182,11 +182,9 @@ export default {
         },
     },
     async mounted() {
-        // Hide loading spinner
         this.list = await fetchList();
         this.editors = await fetchEditors();
 
-        // Error handling
         if (!this.list) {
             this.errors = [
                 "Failed to load list. Retry in a few minutes or notify list staff.",
@@ -210,21 +208,4 @@ export default {
         embed,
         score,
     },
-};
-.search-bar {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    margin-bottom: 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--color-on-background);
-    background-color: var(--color-background);
-    color: var(--color-on-background);
-    font-family: inherit;
-    font-size: 1rem;
-    box-sizing: border-box;
-    outline: none;
-};
-
-.search-bar:focus {
-    border-color: var(--color-primary);
 };
