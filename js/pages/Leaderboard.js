@@ -2,7 +2,7 @@ import { fetchLeaderboard } from '../content.js';
 import { localize } from '../util.js';
 
 import Spinner from '../components/Spinner.js';
-import './leaderboard.css'; // Import the CSS styles here
+import './leaderboard1st.css'; // Import the CSS styles here
 
 export default {
     components: {
