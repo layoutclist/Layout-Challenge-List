@@ -1,18 +1,18 @@
 :root {
-    --color-background: linear-gradient(135deg, #ffffff 20%, #ACC6DC 65%, #7CA3C4 100%);
+    --color-background: white;
     --color-on-background: black;
     --color-background-hover: #eee;
     --color-on-background-hover: black;
     --color-primary: #ACC6DC;
-    --color-on-primary: #5e6d7a; /* Updated to #5e6d7a */
+    --color-on-primary: white;
     --color-error: #8CB0CF;
-    --color-on-error: #5e6d7a; /* Updated to #5e6d7a */
+    --color-on-error: white;
 }
 
 main.dark,
 header.dark {
     color-scheme: dark;
-    --color-background: linear-gradient(135deg, #000000 15%, #121820 50%, #ACC6DC 100%);
+    --color-background: #1c1b1f;
     --color-on-background: white;
     --color-background-hover: #27262c;
     --color-on-background-hover: white;
@@ -36,7 +36,7 @@ body {
 
 header,
 main {
-    background: var(--color-background);
+    background-color: var(--color-background);
     color: var(--color-on-background);
     display: grid;
     grid-template-columns: minmax(16rem, 1fr) minmax(16rem, 2fr) minmax(
