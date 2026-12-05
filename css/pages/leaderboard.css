@@ -101,6 +101,8 @@
     color: transparent;
     display: inline-block;
 }
+
+/* Animated Gold Gradient for Rank #1 */
 @keyframes gold-shine {
     0% {
         background-position: 0% 50%;
