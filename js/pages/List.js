@@ -28,7 +28,7 @@ export default {
                 <input
                     type="text"
                     v-model="searchQuery"
-                    placeholder="Level, Creator oder ID suchen..."
+                    placeholder="Search levels..."
                     class="search-bar"
                 />
                 <table class="list" v-if="list">
