@@ -137,7 +137,7 @@ export default {
             return this.progression[this.progression.length - 1] || 0;
         },
         placeholder() {
-            return `At Least ${this.currentPercentage + 1}%`;
+            return `At least ${this.currentPercentage + 1}%`;
         },
         hasCompleted() {
             return (
@@ -255,6 +255,45 @@ export default {
 
             try {
                 const roulette = JSON.parse(await file.text());
+
+                if (!roulette.levels || !roulette.progression) {
+                    this.showToast('Invalid file.');
+                    return;
+                }
+
+                this.levels = roulette.levels;
+                this.progression = roulette.progression;
+                this.save();
+                this.givenUp = false;
+                this.showRemaining = false;
+                this.percentage = undefined;
+            } catch {
+                this.showToast('Invalid file.');
+                return;
+            }
+        },
+        onExport() {
+            const file = new Blob(
+                [JSON.stringify({
+                    levels: this.levels,
+                    progression: this.progression,
+                })],
+                { type: 'application/json' },
+            );
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(file);
+            a.download = 'tsl_roulette';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        },
+        showToast(msg) {
+            this.toasts.push(msg);
+            setTimeout(() => {
+                this.toasts.shift();
+            }, 3000);
+        },
+    },
+};oulette = JSON.parse(await file.text());
 
                 if (!roulette.levels || !roulette.progression) {
                     this.showToast('Invalid file.');
