@@ -25,8 +25,14 @@ export default {
         </main>
         <main v-else class="page-list">
             <div class="list-container">
+                <input
+                    type="text"
+                    v-model="searchQuery"
+                    placeholder="Level, Creator oder ID suchen..."
+                    class="search-bar"
+                />
                 <table class="list" v-if="list">
-                    <tr v-for="([level, err], i) in list">
+                    <tr v-for="({ entry: [level, err], i }) in filteredList" :key="i">
                         <td class="rank">
                             <p v-if="i + 1 <= 150" class="type-label-lg">#{{ i + 1 }}</p>
                             <p v-else class="type-label-lg">Legacy</p>
@@ -60,7 +66,7 @@ export default {
                     </ul>
                     <h2>Records</h2>
                     <p v-if="selected + 1 <= 75"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
-                    <p v-else-if="selected +1 <= 150"><strong>100%</strong> or better to qualify</p>
+                    <p v-else-if="selected + 1 <= 150"><strong>100%</strong> or better to qualify</p>
                     <p v-else>This level does not accept new records.</p>
                     <table class="records">
                         <tr v-for="record in level.records" class="record">
@@ -137,11 +143,31 @@ export default {
         selected: 0,
         errors: [],
         roleIconMap,
-        store
+        store,
+        searchQuery: "",
     }),
     computed: {
         level() {
             return this.list[this.selected][0];
+        },
+        filteredList() {
+            const query = this.searchQuery.toLowerCase().trim();
+            return this.list
+                .map((entry, i) => ({ entry, i }))
+                .filter(({ entry: [level] }) => {
+                    if (!query) return true;
+                    if (!level) return false;
+
+                    const nameMatch = level.name?.toLowerCase().includes(query);
+                    const authorMatch = level.author?.toLowerCase().includes(query);
+                    const verifierMatch = level.verifier?.toLowerCase().includes(query);
+                    const creatorsMatch = level.creators?.some((c) =>
+                        c.toLowerCase().includes(query)
+                    );
+                    const idMatch = String(level.id || "").includes(query);
+
+                    return nameMatch || authorMatch || verifierMatch || creatorsMatch || idMatch;
+                });
         },
         video() {
             if (!this.level.showcase) {
@@ -185,3 +211,20 @@ export default {
         score,
     },
 };
+.search-bar {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-on-background);
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.search-bar:focus {
+    border-color: var(--color-primary);
+}
