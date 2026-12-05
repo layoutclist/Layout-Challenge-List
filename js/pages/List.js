@@ -223,8 +223,8 @@ export default {
     font-size: 1rem;
     box-sizing: border-box;
     outline: none;
-}
+};
 
 .search-bar:focus {
     border-color: var(--color-primary);
-}
+};
