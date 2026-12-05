@@ -1,0 +1,18 @@
+{
+    "id": 153121810,
+    "name": "Hotel Room",
+    "author": "Epic",
+    "creators": ["Lightradiance","4flwr"],
+    "verifier": "Lightradiance",
+    "verification": "https://youtu.be/Dbmus7kEYPQ",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
