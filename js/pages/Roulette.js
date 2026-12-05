@@ -13,7 +13,7 @@ export default {
         <main v-else class="page-roulette">
             <div class="sidebar">
                 <p class="type-label-md" style="color: #aaa">
-                    Shameless copy of the Extreme Demon Roulette by <a href="https://matcool.github.io/extreme-demon-roulette/" target="_blank">matcool</a>.
+                    Shameless copy of the Extreme Demon Roulette by <a href="https://github.io" target="_blank">matcool</a>.
                 </p>
                 <form class="options">
                     <div class="check">
@@ -230,13 +230,13 @@ export default {
         onGiveUp() {
             this.givenUp = true;
 
-            // Save progress
+            // Remove saved progress
             localStorage.removeItem('roulette');
         },
         onImport() {
             if (
                 this.isActive &&
-                !window.confirm('This will overwrite the currently running roulette. Continue?')
+                !window.confirm('This will overwrite the current roulette. Are you sure?')
             ) {
                 return;
             }
@@ -274,49 +274,12 @@ export default {
         },
         onExport() {
             const file = new Blob(
-                [JSON.stringify({
-                    levels: this.levels,
-                    progression: this.progression,
-                })],
-                { type: 'application/json' },
-            );
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(file);
-            a.download = 'tsl_roulette';
-            a.click();
-            URL.revokeObjectURL(a.href);
-        },
-        showToast(msg) {
-            this.toasts.push(msg);
-            setTimeout(() => {
-                this.toasts.shift();
-            }, 3000);
-        },
-    },
-};oulette = JSON.parse(await file.text());
-
-                if (!roulette.levels || !roulette.progression) {
-                    this.showToast('Invalid file.');
-                    return;
-                }
-
-                this.levels = roulette.levels;
-                this.progression = roulette.progression;
-                this.save();
-                this.givenUp = false;
-                this.showRemaining = false;
-                this.percentage = undefined;
-            } catch {
-                this.showToast('Invalid file.');
-                return;
-            }
-        },
-        onExport() {
-            const file = new Blob(
-                [JSON.stringify({
-                    levels: this.levels,
-                    progression: this.progression,
-                })],
+                [
+                    JSON.stringify({
+                        levels: this.levels,
+                        progression: this.progression,
+                    }),
+                ],
                 { type: 'application/json' },
             );
             const a = document.createElement('a');
@@ -333,43 +296,4 @@ export default {
         },
     },
 };
- JSON.parse(await file.text());
 
-                if (!roulette.levels || !roulette.progression) {
-                    this.showToast('Invalid file.');
-                    return;
-                }
-
-                this.levels = roulette.levels;
-                this.progression = roulette.progression;
-                this.save();
-                this.givenUp = false;
-                this.showRemaining = false;
-                this.percentage = undefined;
-            } catch {
-                this.showToast('Invalid file.');
-                return;
-            }
-        },
-        onExport() {
-            const file = new Blob(
-                [JSON.stringify({
-                    levels: this.levels,
-                    progression: this.progression,
-                })],
-                { type: 'application/json' },
-            );
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(file);
-            a.download = 'tsl_roulette';
-            a.click();
-            URL.revokeObjectURL(a.href);
-        },
-        showToast(msg) {
-            this.toasts.push(msg);
-            setTimeout(() => {
-                this.toasts.shift();
-            }, 3000);
-        },
-    },
-};
