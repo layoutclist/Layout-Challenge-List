@@ -1,0 +1,18 @@
+{
+    "id": 152088110,
+    "name": "Last Summer [NONG]",
+    "author": "Angler",
+    "creators": ["lightradiance"],
+    "verifier": "lightradiance",
+    "verification": "https://youtu.be/ulVZtQEp4Oo",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 9999
+        }
+    ]
+}
