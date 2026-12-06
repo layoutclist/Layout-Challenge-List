@@ -150,18 +150,24 @@ export default {
         level() {
             return this.list[this.selected][0];
         },
-        averageEnjoyment() {
+         averageEnjoyment() {
             if (!this.level?.records || this.level.records.length === 0) {
                 return "N/A";
             }
 
             const validRatings = this.level.records
                 .map((r) => Number(r.hz))
-                .filter((val) => !isNaN(val));
+                .filter((val) => !isNaN(val) && val <= 10);
 
             if (validRatings.length === 0) {
                 return "N/A";
             }
+
+            const sum = validRatings.reduce((acc, val) => acc + val, 0);
+            const avg = sum / validRatings.length;
+
+            return Number.isInteger(avg) ? avg : avg.toFixed(1);
+        },
 
             const sum = validRatings.reduce((acc, val) => acc + val, 0);
             const avg = sum / validRatings.length;
