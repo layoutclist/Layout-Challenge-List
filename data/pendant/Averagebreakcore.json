@@ -1,0 +1,18 @@
+{
+    "id": 153555001,
+    "name": "Average breakcore",
+    "author": "Unknown",
+    "creators": ["BlueST2S"],
+    "verifier": "no one",
+    "verification": "https://youtu.be/j81fP-1RzRM",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999
+        }
+    ]
+}
