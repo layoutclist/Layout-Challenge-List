@@ -95,7 +95,7 @@ export default {
                         <p class="error" v-for="error of errors">{{ error }}</p>
                     </div>
                     <div class="og">
-                        <p class="type-label-md">Website layout made by <a href="https://tsl.pages.dev/" target="_blank">TheShittyList</a></p>
+                        <p class="type-label-md">Website layout made by <a href="https://pages.dev" target="_blank">TheShittyList</a></p>
                     </div>
                     <template v-if="editors">
                         <h3>List Editors</h3>
@@ -150,7 +150,7 @@ export default {
         level() {
             return this.list[this.selected][0];
         },
-         averageEnjoyment() {
+        averageEnjoyment() {
             if (!this.level?.records || this.level.records.length === 0) {
                 return "N/A";
             }
@@ -162,12 +162,6 @@ export default {
             if (validRatings.length === 0) {
                 return "N/A";
             }
-
-            const sum = validRatings.reduce((acc, val) => acc + val, 0);
-            const avg = sum / validRatings.length;
-
-            return Number.isInteger(avg) ? avg : avg.toFixed(1);
-        },
 
             const sum = validRatings.reduce((acc, val) => acc + val, 0);
             const avg = sum / validRatings.length;
