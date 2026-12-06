@@ -1,0 +1,18 @@
+{
+    "id": 153399720,
+    "name": "Siro",
+    "author": "Unknown",
+    "creators": ["SKULLSOFHELL"],
+    "verifier": "no one",
+    "verification": "none",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999
+        }
+    ]
+}
