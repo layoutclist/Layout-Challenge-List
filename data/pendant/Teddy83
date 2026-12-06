@@ -1,0 +1,18 @@
+{
+    "id": 152721768,
+    "name": "Teddy 83",
+    "author": "fah",
+    "creators": ["Impostor2014"],
+    "verifier": "no one",
+    "verification": "https://youtu.be/od15n9HQz9E?si=ysvXEaHQzLJ5IUPz",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
