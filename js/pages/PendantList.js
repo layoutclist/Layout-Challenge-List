@@ -201,7 +201,7 @@ export default {
         },
     },
     async mounted() {
-        this.list = await fetchList("https://workers.dev");
+        this.list = await fetchList("/data/pendant");
         this.editors = await fetchEditors();
 
         if (!this.list) {
