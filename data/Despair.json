@@ -12,19 +12,19 @@
             "user": "TideBreakerr",
             "link": "https://m.youtube.com/watch?v=D7ThTSpHPp",
             "percent": 58,
-            "hz": 60
+            "hz": N/A
         }, 
         {
             "user": "Omelegg",
             "link": "https://youtu.be/qxshjLhhHLY?is=nGj1htLQkfbe8yfT",
             "percent": 100,
-            "hz": 240
+            "hz": 5
         }, 
         {
             "user": "CeeCeeNinja",
             "link": "https://www.youtube.com/watch?v=GhgiyP0iFxE",
             "percent": 100,
-            "hz": 240
+            "hz": 5
         }
     ]
 }
