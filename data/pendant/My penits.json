@@ -1,0 +1,18 @@
+{
+    "id": 6767,
+    "name": "my penits",
+    "author": "Anglrr",
+    "creators": ["DiamantSpider"],
+    "verifier": "Bepos",
+    "verification": "Stainius",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
