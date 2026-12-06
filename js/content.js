@@ -5,14 +5,14 @@ import { round, score } from './score.js';
  */
 const dir = '/data';
 
-export async function fetchList(customDir = 'data') {
-    const cleanDir = customDir.replace(/^\/+|\/+$/g, '');
-    const listResult = await fetch(`/${cleanDir}/_list.json`);
+export async function fetchList(customBase = '/data') {
+    const base = customBase.replace(/\/+$/, '');
+    const listResult = await fetch(`${base}/_list.json`);
     try {
         const list = await listResult.json();
         return await Promise.all(
             list.map(async (path, rank) => {
-                const levelResult = await fetch(`/${cleanDir}/${path}.json`);
+                const levelResult = await fetch(`${base}/${path}.json`);
                 try {
                     const level = await levelResult.json();
                     return [
@@ -36,6 +36,7 @@ export async function fetchList(customDir = 'data') {
         return null;
     }
 }
+
 
 export async function fetchEditors() {
     try {
