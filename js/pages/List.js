@@ -60,8 +60,8 @@ export default {
                             <p>{{ level.id }}</p>
                         </li>
                         <li>
-                            <div class="type-title-sm">Password</div>
-                            <p>{{ level.password || 'Free to Copy' }}</p>
+                            <div class="type-title-sm">Average Enjoyment</div>
+                            <p>{{ averageEnjoyment }}</p>
                         </li>
                     </ul>
                     <h2>Records</h2>
@@ -149,6 +149,24 @@ export default {
     computed: {
         level() {
             return this.list[this.selected][0];
+        },
+        averageEnjoyment() {
+            if (!this.level?.records || this.level.records.length === 0) {
+                return "N/A";
+            }
+
+            const validRatings = this.level.records
+                .map((r) => Number(r.hz))
+                .filter((val) => !isNaN(val));
+
+            if (validRatings.length === 0) {
+                return "N/A";
+            }
+
+            const sum = validRatings.reduce((acc, val) => acc + val, 0);
+            const avg = sum / validRatings.length;
+
+            return Number.isInteger(avg) ? avg : avg.toFixed(1);
         },
         filteredList() {
             const query = this.searchQuery.toLowerCase().trim();
