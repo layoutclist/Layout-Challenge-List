@@ -148,7 +148,7 @@ export default {
     }),
     computed: {
         level() {
-            return this.list[this.selected][0];
+            return this.list?.[this.selected]?.[0] || null;
         },
         averageEnjoyment() {
             if (!this.level?.records || this.level.records.length === 0) {
@@ -169,6 +169,7 @@ export default {
             return Number.isInteger(avg) ? avg : avg.toFixed(1);
         },
         filteredList() {
+            if (!this.list) return [];
             const query = this.searchQuery.toLowerCase().trim();
             return this.list
                 .map((entry, i) => ({ entry, i }))
@@ -200,7 +201,7 @@ export default {
         },
     },
     async mounted() {
-        this.list = await fetchList("data/pendant");
+        this.list = await fetchList("https://workers.dev");
         this.editors = await fetchEditors();
 
         if (!this.list) {
