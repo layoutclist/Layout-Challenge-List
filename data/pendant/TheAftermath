@@ -1,0 +1,18 @@
+{
+    "id": 152785599,
+    "name": "the aftermath",
+    "author": "dih",
+    "creators": ["PixelSyncYT"],
+    "verifier": "no one",
+    "verification": "https://youtu.be/if846bS8bGU",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
