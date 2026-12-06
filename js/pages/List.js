@@ -157,7 +157,7 @@ export default {
 
             const validRatings = this.level.records
                 .map((r) => Number(r.hz))
-                .filter((val) => !isNaN(val) && val <= 10);
+                .filter((val) => !isNaN(val) && val <= 10 && val >= 0);
 
             if (validRatings.length === 0) {
                 return "N/A";
