@@ -120,6 +120,9 @@ export default {
                     <p>
                         Do not use secret routes or bug routes
                     </p>
+                    <p>
+                        Submission Requirements of the main list still apply
+                    </p>
                 </div>
             </div>
         </main>
