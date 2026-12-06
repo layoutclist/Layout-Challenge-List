@@ -1,0 +1,18 @@
+{
+    "id": 152092548,
+    "name": "Unslept",
+    "author": "Angler",
+    "creators": ["lightradiance"],
+    "verifier": "lightradiance",
+    "verification": "l",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 99999
+        }
+    ]
+}
