@@ -1,0 +1,18 @@
+{
+    "id": 153611758,
+    "name": "a Baby",
+    "author": "King Ball",
+    "creators": ["Lightradiance"],
+    "verifier": "no one",
+    "verification": "no",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999
+        }
+    ]
+}
