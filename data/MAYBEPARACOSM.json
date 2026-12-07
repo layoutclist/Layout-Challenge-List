@@ -1,0 +1,18 @@
+{
+    "id": 153515031,
+    "name": "MAYBE PARACOSM",
+    "author": "Featured",
+    "creators": ["lumatuff"],
+    "verifier": "lumatuff",
+    "verification": "https://youtu.be/6HkmvFDWKsg?is=FnQ-G50VpMCXLseT",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
