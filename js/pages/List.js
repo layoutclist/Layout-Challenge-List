@@ -49,6 +49,17 @@ export default {
                 <div class="level" v-if="level">
                     <h1>{{ level.name }}</h1>
                     <LevelAuthors :author="level.author" :creators="level.creators" :verifier="level.verifier"></LevelAuthors>
+                    <div v-if="level.tags && level.tags.length" class="level-tags">
+                        <button
+                            v-for="tag in level.tags"
+                            :key="tag"
+                            type="button"
+                            class="tag-badge"
+                            @click="searchQuery = tag"
+                        >
+                            #{{ tag }}
+                        </button>
+                    </div>
                     <iframe class="video" id="videoframe" :src="video" frameborder="0"></iframe>
                     <ul class="stats">
                         <li>
@@ -182,9 +193,11 @@ export default {
                     const creatorsMatch = level.creators?.some((c) =>
                         c.toLowerCase().includes(query)
                     );
-                    const idMatch = String(level.id || "").includes(query);
+                    const tagsMatch = level.tags?.some((tag) =>
+                        tag.toLowerCase().includes(query)
+                    );
 
-                    return nameMatch || authorMatch || verifierMatch || creatorsMatch || idMatch;
+                    return nameMatch || authorMatch || verifierMatch || creatorsMatch || tagsMatch;
                 });
         },
         video() {
