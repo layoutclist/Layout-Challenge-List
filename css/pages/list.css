@@ -113,7 +113,6 @@
 }
 .page-list .meta .errors .error {
     padding: 1rem;
-    /* Error box background gradient */
     background: linear-gradient(135deg, var(--color-error), #d9534f);
     color: var(--color-on-error);
     border-radius: 0.5rem;
@@ -142,7 +141,7 @@
 }
 
 .tag-badge {
-    background-color: var(--color-background-hover);
+    background-color: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
     color: var(--color-on-background);
     padding: 0.25rem 0.6rem;
     border-radius: 0.4rem;
