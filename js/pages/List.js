@@ -57,7 +57,7 @@ export default {
                             class="tag-badge"
                             @click="searchQuery = tag"
                         >
-                            #{{ tag }}
+                            {{ tag }}
                         </button>
                     </div>
                     <iframe class="video" id="videoframe" :src="video" frameborder="0"></iframe>
