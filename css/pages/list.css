@@ -134,3 +134,24 @@
 .page-list .meta .editors li a:hover {
     text-decoration: underline;
     }
+.level-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.tag-badge {
+    background-color: var(--color-background-hover);
+    color: var(--color-on-background);
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tag-badge:hover {
+    opacity: 0.8;
+}
+
