@@ -102,6 +102,7 @@ export default {
                     if (index === -1 || !this.list[index][0]) {
                         return {
                             slug,
+                            index: -1,
                             rank: "?",
                             name: slug,
                             author: "Unknown",
@@ -111,9 +112,10 @@ export default {
                     }
 
                     const lvl = this.list[index][0];
-                    const videoId = this.extractYouTubeId(lvl.verification);
+                        const videoId = this.extractYouTubeId(lvl.verification);
                     return {
                         slug,
+                        index,
                         rank: index + 1,
                         name: lvl.name,
                         author: lvl.author,
