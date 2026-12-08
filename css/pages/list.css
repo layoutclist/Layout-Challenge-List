@@ -141,7 +141,7 @@
 }
 
 .tag-badge {
-    background: linear-gradient(135deg, #ACC6DC, #5e6d7a);
+    background: linear-gradient(135deg, #ACC6DC, #3E6B93);
     color: var(--color-on-background);
     padding: 0.45rem 0.8rem;
     border-radius: 0.6rem;
