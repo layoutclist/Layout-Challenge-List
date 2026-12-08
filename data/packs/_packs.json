@@ -13,6 +13,6 @@
     {
         "name": "Ship Pack",
         "points": 0,
-        "levels": ["WaveCarried", "shipchallenge"]
+        "levels": ["WaveCarried", "SoYouLikeShip", "shipchallenge"]
     }
 ]
