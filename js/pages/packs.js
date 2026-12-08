@@ -243,7 +243,7 @@ export default {
     async mounted() {
         this.list = await fetchList();
         try {
-            const res = await fetch("./data/_packs.json");
+            const res = await fetch("./data/packs/_packs.json");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             this.packsData = await res.json();
 
