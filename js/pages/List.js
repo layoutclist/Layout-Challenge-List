@@ -31,12 +31,51 @@ export default {
                     placeholder="Search levels, creators, verifiers, or tags..."
                     class="search-bar"
                 />
-                <select v-if="allTags.length" v-model="selectedTag" class="tag-dropdown">
-                    <option value="">All Tags</option>
-                    <option v-for="tag in allTags" :key="tag" :value="tag">
-                        {{ tag }}
-                    </option>
-                </select>
+                <div v-if="allTags.length" class="tag-dropdown-wrapper">
+                    <button
+                        type="button"
+                        class="tag-dropdown-btn"
+                        @click="dropdownOpen = !dropdownOpen"
+                    >
+                        <span>
+                            {{ selectedTags.length ? \`Tags (\${selectedTags.length} selected)\` : 'Filter by tags...' }}
+                        </span>
+                        <span>{{ dropdownOpen ? '▲' : '▼' }}</span>
+                    </button>
+                    <div v-if="dropdownOpen" class="tag-dropdown-menu">
+                        <label
+                            v-for="tag in allTags"
+                            :key="tag"
+                            class="tag-dropdown-item"
+                            :class="{ 'active': selectedTags.includes(tag) }"
+                        >
+                            <input
+                                type="checkbox"
+                                :checked="selectedTags.includes(tag)"
+                                @change="toggleTag(tag)"
+                            />
+                            <span>{{ tag }}</span>
+                        </label>
+                    </div>
+                    <div v-if="selectedTags.length" class="active-tag-chips">
+                        <button
+                            v-for="tag in selectedTags"
+                            :key="tag"
+                            type="button"
+                            class="active-chip"
+                            @click="toggleTag(tag)"
+                        >
+                            {{ tag }} ✕
+                        </button>
+                        <button
+                            type="button"
+                            class="clear-tags-btn"
+                            @click="selectedTags = []"
+                        >
+                            Clear all
+                        </button>
+                    </div>
+                </div>
                 <table class="list" v-if="list">
                     <tr v-for="({ entry: [level, err], i }) in filteredList" :key="i">
                         <td class="rank">
@@ -61,8 +100,8 @@ export default {
                             :key="tag"
                             type="button"
                             class="tag-badge"
-                            :class="{ 'active': selectedTag === tag }"
-                            @click="selectedTag = selectedTag === tag ? '' : tag"
+                            :class="{ 'active': selectedTags.includes(tag) }"
+                            @click="toggleTag(tag)"
                         >
                             {{ tag }}
                         </button>
@@ -163,7 +202,8 @@ export default {
         roleIconMap,
         store,
         searchQuery: "",
-        selectedTag: "",
+        selectedTags: [],
+        dropdownOpen: false,
     }),
     computed: {
         level() {
@@ -177,10 +217,10 @@ export default {
             return embed(
                 this.toggledShowcase
                     ? this.level.showcase
-                    : this.level.verification
+                : this.level.verification
             );
         },
-        averageEnjoyment() {
+            averageEnjoyment() {
             if (!this.level?.records || this.level.records.length === 0) {
                 return "N/A";
             }
@@ -214,7 +254,10 @@ export default {
                 .filter(({ entry: [level] }) => {
                     if (!level) return false;
 
-                    if (this.selectedTag && !level.tags?.includes(this.selectedTag)) {
+                    if (
+                        this.selectedTags.length > 0 &&
+                        !this.selectedTags.every((tag) => level.tags?.includes(tag))
+                    ) {
                         return false;
                     }
 
@@ -233,17 +276,6 @@ export default {
                     return nameMatch || authorMatch || verifierMatch || creatorsMatch || tagsMatch;
                 });
         },
-        video() {
-            if (!this.level.showcase) {
-                return embed(this.level.verification);
-            }
-
-            return embed(
-                this.toggledShowcase
-                    ? this.level.showcase
-                    : this.level.verification
-            );
-        },
     },
     async mounted() {
         this.list = await fetchList();
@@ -251,15 +283,13 @@ export default {
 
         if (!this.list) {
             this.errors = [
-                "Failed to load list. Retry in a few minutes or notify list staff.",
+                "Failed to load list. Retry in a few moments.",
             ];
         } else {
             this.errors.push(
                 ...this.list
-                    .filter(([_, err]) => err)
-                    .map(([_, err]) => {
-                        return `Failed to load level. (${err}.json)`;
-                    })
+                    .filter(([, err]) => err)
+                    .map(([, err]) => `Failed to load level. (${err}.json)`)
             );
             if (!this.editors) {
                 this.errors.push("Failed to load list editors.");
@@ -271,5 +301,13 @@ export default {
     methods: {
         embed,
         score,
+        toggleTag(tag) {
+            const idx = this.selectedTags.indexOf(tag);
+            if (idx === -1) {
+                this.selectedTags.push(tag);
+            } else {
+                this.selectedTags.splice(idx, 1);
+            }
+        },
     },
 };
