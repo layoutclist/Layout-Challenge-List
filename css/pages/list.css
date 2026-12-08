@@ -133,21 +133,61 @@
 .page-list .meta .editors li a:hover {
     text-decoration: underline;
     }
-.level-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-top: 0.7rem;
+.page-list .tag-dropdown {
+    width: 100%;
+    background: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
+    color: var(--color-on-background);
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease;
 }
 
-.tag-badge {
-    background: linear-gradient(135deg, #ACC6DC, #3E6B93);
+.page-list .tag-dropdown:hover,
+.page-list .tag-dropdown:focus {
+    background: linear-gradient(135deg, var(--color-background-hover), var(--color-background));
+    border-color: var(--color-primary);
+}
+
+.page-list.dark .tag-dropdown option {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+.page-list .level-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: -1rem;
+}
+
+.page-list .tag-badge {
+    background: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
     color: var(--color-on-background);
-    padding: 0.45rem 0.8rem;
-    border-radius: 0.6rem;
-    font-size: 1.05rem;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
     cursor: pointer;
     user-select: none;
+}
+
+.page-list .tag-badge:hover {
+    background: linear-gradient(135deg, var(--color-background-hover), var(--color-background));
+    color: var(--color-on-background-hover);
+}
+
+.page-list .tag-badge.active {
+    background: linear-gradient(135deg, var(--color-primary), #4facfe);
+    color: var(--color-on-primary);
 }
 
 .tag-badge:hover {
