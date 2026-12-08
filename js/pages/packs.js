@@ -18,14 +18,17 @@ export default {
                     class="search-bar"
                 />
 
-                <div class="packs-stack">
+                <p v-if="errorMsg" style="color: var(--color-error); font-weight: 700;">
+                    {{ errorMsg }}
+                </p>
+
+                <div class="packs-stack" v-if="filteredPacks.length">
                     <div
                         v-for="pack in filteredPacks"
                         :key="pack.name"
                         class="pack-card"
                         :class="{ open: openPackName === pack.name }"
                     >
-                        <!-- Main Stacked Row -->
                         <button
                             type="button"
                             class="pack-header"
@@ -51,7 +54,6 @@ export default {
                             </div>
                         </button>
 
-                        <!-- Expandable Submenu -->
                         <div v-if="openPackName === pack.name" class="pack-submenu">
                             <h3>Levels ({{ pack.resolvedLevels.length }})</h3>
                             <div class="submenu-levels">
@@ -81,6 +83,7 @@ export default {
         packsData: [],
         searchQuery: "",
         openPackName: null,
+        errorMsg: "",
     }),
     computed: {
         enrichedPacks() {
@@ -148,9 +151,12 @@ export default {
         this.list = await fetchList();
         try {
             const res = await fetch("/data/_packs.json");
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status} - Make sure /data/_packs.json exists`);
+            }
             this.packsData = await res.json();
         } catch (e) {
-            console.error("Failed to load _packs.json", e);
+            this.errorMsg = `Failed to load _packs.json: ${e.message}`;
         }
         this.loading = false;
     },
