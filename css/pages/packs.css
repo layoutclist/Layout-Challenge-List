@@ -1,38 +1,255 @@
 main.page-packs {
-    display: block !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
     width: 100% !important;
     max-width: none !important;
+    height: 100%;
     padding: 2rem;
-    overflow-y: auto;
+    overflow: hidden;
     box-sizing: border-box;
 }
 
-main.page-packs .packs-container {
-    width: 100%;
-    max-width: 100%;
+/* LEFT HALF: Scrollable Pack List */
+main.page-packs .packs-left {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
 }
 
-/* Make submenu level cards clickable links */
-.page-packs .submenu-level-card {
+main.page-packs .search-bar {
+    width: 100%;
+    background: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
+    color: var(--color-on-background);
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem;
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+main.page-packs .search-bar:focus {
+    border-color: var(--color-primary);
+}
+
+main.page-packs .packs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+main.page-packs .pack-card {
+    background: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+main.page-packs .pack-card.open {
+    border-color: var(--color-primary);
+}
+
+/* Uniform Pack Header */
+main.page-packs .pack-header {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1rem 1.25rem;
-    border-radius: 0.5rem;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    color: var(--color-on-background);
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+main.page-packs .pack-header:hover {
+    background: rgba(128, 128, 128, 0.12);
+}
+
+main.page-packs .pack-card.open .pack-header {
+    background: linear-gradient(135deg, var(--color-primary), #4facfe);
+    color: var(--color-on-primary);
+}
+
+main.page-packs .pack-thumb {
+    width: 5.5rem;
+    height: 3.1rem;
+    flex-shrink: 0;
+    border-radius: 0.35rem;
+    background-color: rgba(128, 128, 128, 0.25);
+    background-size: cover;
+    background-position: center;
+}
+
+main.page-packs .pack-summary {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+main.page-packs .pack-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+main.page-packs .pack-title {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2;
+}
+
+main.page-packs .pack-points {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.3rem;
+    background-color: rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+}
+
+main.page-packs .pack-preview-text {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+main.page-packs .pack-chevron {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+/* Submenu inside Pack Card */
+main.page-packs .pack-submenu {
+    padding: 0.75rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+main.page-packs .submenu-levels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+main.page-packs .submenu-level-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.45rem;
     background-color: var(--color-background-hover);
     background-size: cover;
     background-position: center;
     color: #ffffff;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+    text-align: left;
+    font-family: 'Lexend Deca', sans-serif;
     cursor: pointer;
-    transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
-.page-packs .submenu-level-card:hover {
-    border-color: var(--color-primary);
-    transform: translateX(4px);
+main.page-packs .submenu-level-card:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+main.page-packs .submenu-level-card.active {
+    border-color: #4facfe;
+}
+
+main.page-packs .lvl-rank {
+    font-size: 1.1rem;
+    font-weight: 700;
+    min-width: 2.5rem;
+}
+
+main.page-packs .lvl-info .lvl-name {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+main.page-packs .lvl-info p {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-top: 0.15rem;
+}
+
+/* RIGHT HALF: Level Details (Matches list.css) */
+main.page-packs .packs-right {
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+main.page-packs .packs-right .level {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+main.page-packs .packs-right .level-authors {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    grid-auto-rows: max-content;
+    gap: 1rem;
+}
+
+main.page-packs .packs-right .video {
+    aspect-ratio: 16/9;
+    width: 100%;
+}
+
+main.page-packs .packs-right .stats {
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+    gap: 2rem;
+}
+
+main.page-packs .packs-right .stats li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+main.page-packs .packs-right .records {
+    table-layout: fixed;
+    width: 100%;
+}
+
+main.page-packs .packs-right .records tr td:not(:last-child) {
+    padding-right: 1rem;
+}
+
+main.page-packs .packs-right .records .percent,
+main.page-packs .packs-right .records .user,
+main.page-packs .packs-right .records .hz {
+    padding-block: 0.75rem;
+}
+
+main.page-packs .packs-right .records .user {
+    width: 100%;
+}
+
+main.page-packs .packs-right .records .percent,
+main.page-packs .packs-right .records .hz {
+    text-align: end;
+}
+
+main.page-packs .empty-level-state {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
 }
