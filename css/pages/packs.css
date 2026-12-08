@@ -1,14 +1,15 @@
-.page-packs {
-    display: flex;
-    justify-content: center;
+main.page-packs {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
     padding: 2rem;
-    width: 100%;
     overflow-y: auto;
+    box-sizing: border-box;
 }
 
-.page-packs .packs-container {
+main.page-packs .packs-container {
     width: 100%;
-    max-width: 100%; /* Stretches across the entire page */
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
