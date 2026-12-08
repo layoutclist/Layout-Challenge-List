@@ -19,5 +19,10 @@
         "name": "Green Bullet",
         "points": 0,
         "levels": ["Green", "BreenBullet"]
+    },
+    {
+        "name": "RGB",
+        "points": 0,
+        "levels": ["Oceania", "Despair", "BreenBullet"]
     }
 ]
