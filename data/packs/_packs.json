@@ -8,6 +8,11 @@
     {
         "name": "Beater Pack",
         "points": 0,
-        "levels": ["placeholder1", "placeholder2"]
+        "levels": ["AChild", "AGrandma"]
+    },
+    {
+        "name": "Ship Pack",
+        "points": 0,
+        "levels": ["WaveCarried", "shipchallenge"]
     }
 ]
