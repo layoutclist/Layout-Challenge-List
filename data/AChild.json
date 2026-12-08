@@ -55,7 +55,13 @@
             "user": "Vysi",
             "link": "Screenshared",
             "percent": 100,
-            "hz": 100
+            "hz": 10
+        }, 
+        {
+            "user": "Lumatuff",
+            "link": "https://youtu.be/y7dqcFo7-CE?is=Bm5M2uX7jhnnLpik",
+            "percent": 100,
+            "hz": 2.5
         }
     ]
 }
