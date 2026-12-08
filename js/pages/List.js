@@ -52,10 +52,11 @@ export default {
                     <div v-if="level.tags && level.tags.length" class="level-tags">
                         <button
                             v-for="tag in level.tags"
+                            :class="{'active': searchQuery.toLowerCase() === tag.toLowerCase() }"
                             :key="tag"
                             type="button"
                             class="tag-badge"
-                            @click="searchQuery = tag"
+                            @click="searchQuery = searchQuery === tag ? '' : tag"
                         >
                             {{ tag }}
                         </button>
