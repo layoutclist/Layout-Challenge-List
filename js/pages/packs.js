@@ -150,9 +150,9 @@ export default {
     async mounted() {
         this.list = await fetchList();
         try {
-            const res = await fetch("/data/_packs.json");
+            const res = await fetch("/data/packs/_packs.json");
             if (!res.ok) {
-                throw new Error(`HTTP ${res.status} - Make sure /data/_packs.json exists`);
+                throw new Error(`HTTP ${res.status} - Make sure /data/packs/_packs.json exists`);
             }
             this.packsData = await res.json();
         } catch (e) {
