@@ -1,0 +1,167 @@
+import { store } from "../main.js";
+import { fetchList } from "../content.js";
+import { score } from "../score.js";
+import Spinner from "../components/Spinner.js";
+
+export default {
+    components: { Spinner },
+    template: `
+        <main v-if="loading">
+            <Spinner></Spinner>
+        </main>
+        <main v-else class="page-packs">
+            <div class="packs-container">
+                <input
+                    type="text"
+                    v-model="searchQuery"
+                    placeholder="Search packs or levels..."
+                    class="search-bar"
+                />
+
+                <div class="packs-stack">
+                    <div
+                        v-for="pack in filteredPacks"
+                        :key="pack.name"
+                        class="pack-card"
+                        :class="{ open: openPackName === pack.name }"
+                    >
+                        <!-- Main Stacked Row -->
+                        <button
+                            type="button"
+                            class="pack-header"
+                            @click="togglePack(pack.name)"
+                        >
+                            <div
+                                class="pack-thumb"
+                                :style="pack.coverThumbnail ? { backgroundImage: \`url(\${pack.coverThumbnail})\` } : {}"
+                            ></div>
+
+                            <div class="pack-summary">
+                                <div class="pack-title-row">
+                                    <h2>{{ pack.name }}</h2>
+                                    <span class="pack-points">+{{ pack.points }} pts</span>
+                                </div>
+                                <p class="pack-preview-text">
+                                    {{ pack.resolvedLevels.map(l => l.name).join(' • ') }}
+                                </p>
+                            </div>
+
+                            <div class="pack-chevron">
+                                {{ openPackName === pack.name ? '▲' : '▼' }}
+                            </div>
+                        </button>
+
+                        <!-- Expandable Submenu -->
+                        <div v-if="openPackName === pack.name" class="pack-submenu">
+                            <h3>Levels ({{ pack.resolvedLevels.length }})</h3>
+                            <div class="submenu-levels">
+                                <div
+                                    v-for="lvl in pack.resolvedLevels"
+                                    :key="lvl.slug"
+                                    class="submenu-level-card"
+                                    :style="lvl.thumbnail ? { backgroundImage: \`linear-gradient(90deg, rgba(15,15,15,0.92) 35%, rgba(15,15,15,0.45) 100%), url(\${lvl.thumbnail})\` } : {}"
+                                >
+                                    <span class="lvl-rank">#{{ lvl.rank }}</span>
+                                    <div class="lvl-info">
+                                        <h4>{{ lvl.name }}</h4>
+                                        <p>by {{ lvl.author }} • +{{ lvl.points }} pts</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    `,
+    data: () => ({
+        store,
+        loading: true,
+        list: [],
+        packsData: [],
+        searchQuery: "",
+        openPackName: null,
+    }),
+    computed: {
+        enrichedPacks() {
+            return this.packsData.map((pack) => {
+                const resolvedLevels = pack.levels.map((slug) => {
+                    const index = this.list.findIndex(([lvl, err]) => {
+                        const fileSlug = lvl?.path || err;
+                        return (
+                            fileSlug === slug ||
+                            lvl?.name?.toLowerCase().replace(/\s+/g, "_") === slug.toLowerCase()
+                        );
+                    });
+
+                    if (index === -1 || !this.list[index][0]) {
+                        return {
+                            slug,
+                            rank: "?",
+                            name: slug,
+                            author: "Unknown",
+                            points: 0,
+                            thumbnail: "",
+                        };
+                    }
+
+                    const lvl = this.list[index][0];
+                    const videoId = this.extractYouTubeId(lvl.verification);
+                    return {
+                        slug,
+                        rank: index + 1,
+                        name: lvl.name,
+                        author: lvl.author,
+                        points: score(index + 1, 100, lvl.percentToQualify),
+                        thumbnail: videoId ? `https://ytimg.com{videoId}/hqdefault.jpg` : "",
+                    };
+                });
+
+                const coverThumbnail =
+                    pack.thumbnail ||
+                    resolvedLevels.find((l) => l.thumbnail)?.thumbnail ||
+                    "";
+
+                return {
+                    ...pack,
+                    resolvedLevels,
+                    coverThumbnail,
+                };
+            });
+        },
+        filteredPacks() {
+            const q = this.searchQuery.toLowerCase().trim();
+            if (!q) return this.enrichedPacks;
+
+            return this.enrichedPacks.filter(
+                (pack) =>
+                    pack.name.toLowerCase().includes(q) ||
+                    pack.resolvedLevels.some(
+                        (lvl) =>
+                            lvl.name.toLowerCase().includes(q) ||
+                            lvl.author.toLowerCase().includes(q)
+                    )
+            );
+        },
+    },
+    async mounted() {
+        this.list = await fetchList();
+        try {
+            const res = await fetch("/data/_packs.json");
+            this.packsData = await res.json();
+        } catch (e) {
+            console.error("Failed to load _packs.json", e);
+        }
+        this.loading = false;
+    },
+    methods: {
+        togglePack(name) {
+            this.openPackName = this.openPackName === name ? null : name;
+        },
+        extractYouTubeId(url) {
+            if (!url) return null;
+            const match = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : null;
+        },
+    },
+};
