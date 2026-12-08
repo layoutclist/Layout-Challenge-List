@@ -141,7 +141,7 @@
 }
 
 .tag-badge {
-    background-color: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
+    background: linear-gradient(135deg, #8CB0CF, #3C6C96);
     color: var(--color-on-background);
     padding: 0.25rem 0.6rem;
     border-radius: 0.4rem;
@@ -153,4 +153,3 @@
 .tag-badge:hover {
     opacity: 0.8;
 }
-
