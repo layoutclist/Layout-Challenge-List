@@ -28,9 +28,15 @@ export default {
                 <input
                     type="text"
                     v-model="searchQuery"
-                    placeholder="Search levels creators or verifiers..."
+                    placeholder="Search levels, creators, verifiers, or tags..."
                     class="search-bar"
                 />
+                <select v-if="allTags.length" v-model="selectedTag" class="tag-dropdown">
+                    <option value="">All Tags</option>
+                    <option v-for="tag in allTags" :key="tag" :value="tag">
+                        {{ tag }}
+                    </option>
+                </select>
                 <table class="list" v-if="list">
                     <tr v-for="({ entry: [level, err], i }) in filteredList" :key="i">
                         <td class="rank">
@@ -55,8 +61,8 @@ export default {
                             :key="tag"
                             type="button"
                             class="tag-badge"
-                            :class="{'active': searchQuery.toLowerCase() === tag.toLowerCase() }"
-                            @click="searchQuery = searchQuery.toLowerCase().trim() === tag.toLowerCase() ? '' : tag"
+                            :class="{ 'active': selectedTag === tag }"
+                            @click="selectedTag = selectedTag === tag ? '' : tag"
                         >
                             {{ tag }}
                         </button>
@@ -121,7 +127,7 @@ export default {
                     </template>
                     <h3>Submission Requirements</h3>
                     <p>
-                        Achieved the record without using hacks (however, FPS bypass is allowed, up to 240fps)
+                        Achieved the record without using hacks (however, FPS bypass is allowed, up to 360fps)
                     </p>
                     <p>
                         Achieved the record on the level that is listed on the site - please check the level ID before you submit a record
@@ -157,10 +163,22 @@ export default {
         roleIconMap,
         store,
         searchQuery: "",
+        selectedTag: "",
     }),
     computed: {
         level() {
             return this.list[this.selected][0];
+        },
+        video() {
+            if (!this.level.showcase) {
+                return embed(this.level.verification);
+            }
+
+            return embed(
+                this.toggledShowcase
+                    ? this.level.showcase
+                    : this.level.verification
+            );
         },
         averageEnjoyment() {
             if (!this.level?.records || this.level.records.length === 0) {
@@ -180,13 +198,27 @@ export default {
 
             return Number.isInteger(avg) ? avg : avg.toFixed(1);
         },
+        allTags() {
+            const tagSet = new Set();
+            this.list.forEach(([level]) => {
+                if (level?.tags) {
+                    level.tags.forEach((tag) => tagSet.add(tag));
+                }
+            });
+            return Array.from(tagSet).sort();
+        },
         filteredList() {
             const query = this.searchQuery.toLowerCase().trim();
             return this.list
                 .map((entry, i) => ({ entry, i }))
                 .filter(({ entry: [level] }) => {
-                    if (!query) return true;
                     if (!level) return false;
+
+                    if (this.selectedTag && !level.tags?.includes(this.selectedTag)) {
+                        return false;
+                    }
+
+                    if (!query) return true;
 
                     const nameMatch = level.name?.toLowerCase().includes(query);
                     const authorMatch = level.author?.toLowerCase().includes(query);
