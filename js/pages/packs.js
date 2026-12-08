@@ -56,7 +56,6 @@ export default {
 
                         <div v-if="openPackName === pack.name" class="pack-submenu">
                             <h3>Levels ({{ pack.resolvedLevels.length }})</h3>
-                          // 1. Inside <div class="submenu-levels"> in Packs.js template:
                           <div class="submenu-levels">
                                 <router-link
                                     v-for="lvl in pack.resolvedLevels"
