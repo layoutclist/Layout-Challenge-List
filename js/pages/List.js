@@ -278,26 +278,33 @@ export default {
         },
     },
     async mounted() {
-        this.list = await fetchList();
-        this.editors = await fetchEditors();
+    this.list = await fetchList();
+    this.editors = await fetchEditors();
 
-        if (!this.list) {
-            this.errors = [
-                "Failed to load list. Retry in a few moments.",
-            ];
-        } else {
-            this.errors.push(
-                ...this.list
-                    .filter(([, err]) => err)
-                    .map(([, err]) => `Failed to load level. (${err}.json)`)
-            );
-            if (!this.editors) {
-                this.errors.push("Failed to load list editors.");
-            }
+    if (!this.list) {
+        this.errors = [
+            "Failed to load list. Retry in a few moments.",
+        ];
+    } else {
+        this.errors.push(
+            ...this.list
+                .filter(([, err]) => err)
+                .map(([, err]) => `Failed to load level. (${err}.json)`)
+        );
+        if (!this.editors) {
+            this.errors.push("Failed to load list editors.");
         }
 
-        this.loading = false;
-    },
+        // Select the level passed in the URL query (?level=...)
+        const levelParam = Number(this.$route?.query?.level);
+        if (!isNaN(levelParam) && levelParam >= 0 && levelParam < this.list.length) {
+            this.selected = levelParam;
+        }
+    }
+
+    this.loading = false;
+},
+
     methods: {
         embed,
         score,
