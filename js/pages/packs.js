@@ -56,19 +56,21 @@ export default {
 
                         <div v-if="openPackName === pack.name" class="pack-submenu">
                             <h3>Levels ({{ pack.resolvedLevels.length }})</h3>
-                            <div class="submenu-levels">
-                                <div
+                          // 1. Inside <div class="submenu-levels"> in Packs.js template:
+                          <div class="submenu-levels">
+                                <router-link
                                     v-for="lvl in pack.resolvedLevels"
                                     :key="lvl.slug"
+                                    :to="lvl.index !== -1 ? { path: '/', query: { level: lvl.index } } : '/'"
                                     class="submenu-level-card"
                                     :style="lvl.thumbnail ? { backgroundImage: \`linear-gradient(90deg, rgba(15,15,15,0.92) 35%, rgba(15,15,15,0.45) 100%), url(\${lvl.thumbnail})\` } : {}"
                                 >
                                     <span class="lvl-rank">#{{ lvl.rank }}</span>
                                     <div class="lvl-info">
-                                        <h4>{{ lvl.name }}</h4>
+                                    <h4>{{ lvl.name }}</h4>
                                         <p>by {{ lvl.author }} • +{{ lvl.points }} pts</p>
                                     </div>
-                                </div>
+                                </router-link>
                             </div>
                         </div>
                     </div>
