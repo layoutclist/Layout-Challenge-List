@@ -1,0 +1,175 @@
+.page-packs {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.page-packs .packs-container {
+    width: 100%;
+    max-width: 56rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.page-packs .search-bar {
+    width: 100%;
+    background: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
+    color: var(--color-on-background);
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem;
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.page-packs .search-bar:focus {
+    border-color: var(--color-primary);
+}
+
+.page-packs .packs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.page-packs .pack-card {
+    background: linear-gradient(135deg, var(--color-background), var(--color-background-hover, var(--color-background)));
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+
+.page-packs .pack-card.open {
+    border-color: var(--color-primary);
+}
+
+/* Clickable Pack Row */
+.page-packs .pack-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.85rem 1.25rem;
+    background: transparent;
+    color: var(--color-on-background);
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+.page-packs .pack-header:hover {
+    background: rgba(128, 128, 128, 0.1);
+}
+
+.page-packs .pack-card.open .pack-header {
+    background: linear-gradient(135deg, var(--color-primary), #4facfe);
+    color: var(--color-on-primary);
+}
+
+.page-packs .pack-thumb {
+    width: 6.5rem;
+    height: 3.65rem;
+    flex-shrink: 0;
+    border-radius: 0.4rem;
+    background-color: rgba(128, 128, 128, 0.2);
+    background-size: cover;
+    background-position: center;
+}
+
+.page-packs .pack-summary {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.page-packs .pack-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.page-packs .pack-title-row h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.page-packs .pack-points {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.page-packs .pack-preview-text {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.page-packs .pack-chevron {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    padding-left: 0.5rem;
+}
+
+/* Expanded Submenu */
+.page-packs .pack-submenu {
+    padding: 1.25rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.page-packs .pack-submenu h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-on-background);
+    opacity: 0.85;
+}
+
+.page-packs .submenu-levels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.page-packs .submenu-level-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-background-hover);
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.page-packs .lvl-rank {
+    font-size: 1.25rem;
+    font-weight: 700;
+    min-width: 3rem;
+}
+
+.page-packs .lvl-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.page-packs .lvl-info p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 0.2rem;
+}
