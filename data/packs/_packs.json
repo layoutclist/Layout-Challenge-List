@@ -14,5 +14,10 @@
         "name": "Ship Pack",
         "points": 0,
         "levels": ["WaveCarried", "SoYouLikeShip", "shipchallenge"]
+    },
+    {
+        "name": "Green Bullet",
+        "points": 0,
+        "levels": ["Green", "BreenBullet"]
     }
 ]
