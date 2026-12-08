@@ -71,7 +71,7 @@ export default {
                                     <span class="lvl-rank">#{{ lvl.rank }}</span>
                                     <div class="lvl-info">
                                         <span class="lvl-name">{{ lvl.name }}</span>
-                                        <p>by {{ lvl.author }} • +{{ lvl.points }} pts</p>
+                                        <p>by {{ lvl.creator }} • +{{ lvl.points }} pts</p>
                                     </div>
                                 </button>
                             </div>
