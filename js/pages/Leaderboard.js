@@ -73,8 +73,7 @@ export default {
                                 </td>
                             </tr>
                         </table>
-                        <template v-if="entry.packs?.length">
-                            <h2>Packs ({{ entry.packs.length }})</h2>
+                        <h2 v-if="entry.packs?.length" > 0">Packs ({{ entry.packs.length }})</h2>
                             <table class="table">
                                 <tr v-for="pack in entry.packs" :key="pack.name">
                                     <td class="rank"><p>-</p></td>
@@ -82,7 +81,6 @@ export default {
                                     <td class="score"><p>+{{ localize(pack.score) }}</p></td>
                                 </tr>
                             </table>
-                        </template>
                         <h2 v-if="entry.progressed.length > 0">Progressed ({{entry.progressed.length}})</h2>
                         <table class="table">
                             <tr v-for="score in entry.progressed">
