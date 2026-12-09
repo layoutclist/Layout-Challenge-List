@@ -122,7 +122,7 @@ export async function fetchLeaderboard() {
     // Load packs and award bonus points for 100% pack completion
     let packs = [];
     try {
-        const packRes = await fetch(`${dir}/packs/_pack.json`);
+        const packRes = await fetch(`${dir}/packs/_packs.json`);
         if (packRes.ok) {
             packs = await packRes.json();
         }
