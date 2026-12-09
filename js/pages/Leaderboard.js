@@ -45,7 +45,7 @@ export default {
                     <div class="player">
                         <h1>#{{ selected + 1 }} {{ entry.user }}</h1>
                         <h3>{{ entry.total }}</h3>
-                        <h2 v-if="entry.verified.length > 0">Verified ({{ entry.verified.length}})</h2>
+                        <h2 v-if="entry.verified.length > 0">Verified ({{ entry.verified.length }})</h2>
                         <table class="table">
                             <tr v-for="score in entry.verified">
                                 <td class="rank">
@@ -73,15 +73,21 @@ export default {
                                 </td>
                             </tr>
                         </table>
-                        <h2 v-if="entry.packs?.length" > 0">Packs ({{ entry.packs.length }})</h2>
-                            <table class="table">
-                                <tr v-for="pack in entry.packs" :key="pack.name">
-                                    <td class="rank"><p>-</p></td>
-                                    <td class="level"><p>{{ pack.name }}</p></td>
-                                    <td class="score"><p>+{{ localize(pack.score) }}</p></td>
-                                </tr>
-                            </table>
-                        <h2 v-if="entry.progressed.length > 0">Progressed ({{entry.progressed.length}})</h2>
+                        <h2 v-if="entry.packs?.length > 0">Packs ({{ entry.packs.length }})</h2>
+                        <table class="table" v-if="entry.packs?.length > 0">
+                            <tr v-for="pack in entry.packs" :key="pack.name">
+                                <td class="rank">
+                                    <p>-</p>
+                                </td>
+                                <td class="level">
+                                    <p>{{ pack.name }}</p>
+                                </td>
+                                <td class="score">
+                                    <p>+{{ localize(pack.score) }}</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <h2 v-if="entry.progressed.length > 0">Progressed ({{ entry.progressed.length }})</h2>
                         <table class="table">
                             <tr v-for="score in entry.progressed">
                                 <td class="rank">
