@@ -5,20 +5,20 @@ import { round, score } from './score.js';
  */
 const dir = '/data';
 
-export async function fetchList(customBase = '/data') {
-    const base = customBase.replace(/\/+$/, '');
-    const listResult = await fetch(`${base}/_list.json`);
+export async function fetchList() {
+    const listResult = await fetch(`${dir}/_list.json`);
     try {
         const list = await listResult.json();
         return await Promise.all(
             list.map(async (path, rank) => {
-                const levelResult = await fetch(`${base}/${path}.json`);
+                const levelResult = await fetch(`${dir}/${path}.json`);
                 try {
                     const level = await levelResult.json();
                     return [
                         {
                             ...level,
                             path,
+                            rank: rank + 1,
                             records: level.records.sort(
                                 (a, b) => b.percent - a.percent,
                             ),
@@ -36,7 +36,6 @@ export async function fetchList(customBase = '/data') {
         return null;
     }
 }
-
 
 export async function fetchEditors() {
     try {
@@ -65,9 +64,10 @@ export async function fetchLeaderboard() {
         const beatenSet = new Set();
 
         // Verification
-        const verifier = Object.keys(scoreMap).find(
-            (u) => u.toLowerCase() === level.verifier.toLowerCase()
-        ) || level.verifier;
+        const verifier =
+            Object.keys(scoreMap).find(
+                (u) => u.trim().toLowerCase() === level.verifier.trim().toLowerCase(),
+            ) || level.verifier;
         scoreMap[verifier] ??= {
             verified: [],
             completed: [],
@@ -81,13 +81,14 @@ export async function fetchLeaderboard() {
             score: score(rank + 1, 100, level.percentToQualify),
             link: level.verification,
         });
-        beatenSet.add(verifier.toLowerCase());
+        beatenSet.add(verifier.trim().toLowerCase());
 
         // Records
         level.records.forEach((record) => {
-            const user = Object.keys(scoreMap).find(
-                (u) => u.toLowerCase() === record.user.toLowerCase()
-            ) || record.user;
+            const user =
+                Object.keys(scoreMap).find(
+                    (u) => u.trim().toLowerCase() === record.user.trim().toLowerCase(),
+                ) || record.user;
             scoreMap[user] ??= {
                 verified: [],
                 completed: [],
@@ -95,14 +96,14 @@ export async function fetchLeaderboard() {
                 packs: [],
             };
             const { completed, progressed } = scoreMap[user];
-            if (record.percent === 100) {
+            if (Number(record.percent) === 100) {
                 completed.push({
                     rank: rank + 1,
                     level: level.name,
                     score: score(rank + 1, 100, level.percentToQualify),
                     link: record.link,
                 });
-                beatenSet.add(user.toLowerCase());
+                beatenSet.add(user.trim().toLowerCase());
                 return;
             }
 
@@ -121,37 +122,40 @@ export async function fetchLeaderboard() {
     // Load packs and award bonus points for 100% pack completion
     let packs = [];
     try {
-        const packRes = await fetch("./data/packs/_pack.json");
+        const packRes = await fetch(`${dir}/packs/_pack.json`);
         if (packRes.ok) {
             packs = await packRes.json();
         }
     } catch (e) {
-        console.error("Failed to load packs for leaderboard", e);
+        console.error('Failed to load packs for leaderboard', e);
     }
+
+    const normalize = (str) =>
+        (str || '').toLowerCase().replace(/\.json$/, '').replace(/[^a-z0-9]/g, '');
 
     packs.forEach((pack) => {
         if (!pack.levels?.length) return;
 
-        const levelIndices = pack.levels.map((slug) => {
-            const target = slug.toLowerCase().trim();
+        const levelIndices = pack.levels.map((entry) => {
+            const target = normalize(entry);
             return list.findIndex(([lvl, err]) => {
-                const fileSlug = (lvl?.path || err || "").toLowerCase();
-                const levelName = (lvl?.name || "").toLowerCase();
                 return (
-                    fileSlug === target ||
-                    levelName === target ||
-                    levelName.replace(/\s+/g, "_") === target
+                    normalize(lvl?.path) === target ||
+                    normalize(err) === target ||
+                    normalize(lvl?.name) === target
                 );
             });
         });
 
-        // Skip pack if any listed level doesn't exist on the list
-        if (levelIndices.some((idx) => idx === -1)) return;
+        if (levelIndices.some((idx) => idx === -1)) {
+            console.warn('Pack skipped (unmatched level):', pack.name, pack.levels, levelIndices);
+            return;
+        }
 
         Object.entries(scoreMap).forEach(([user, entry]) => {
-            const lowerUser = user.toLowerCase();
+            const lowerUser = user.trim().toLowerCase();
             const beatAll = levelIndices.every((idx) =>
-                beatenByLevel[idx].has(lowerUser)
+                beatenByLevel[idx].has(lowerUser),
             );
             if (beatAll) {
                 entry.packs.push({
@@ -179,4 +183,3 @@ export async function fetchLeaderboard() {
     // Sort by total score
     return [res.sort((a, b) => b.total - a.total), errs];
 }
-
