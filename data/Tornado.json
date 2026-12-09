@@ -1,0 +1,18 @@
+{
+    "id": 153700614,
+    "name": "Tornado",
+    "author": "Rated",
+    "creators": ["Lightradiance"],
+    "verifier": "NoXale",
+    "verification": "https://youtu.be/yVJWkwXtOQY",
+    "percentToQualify": 50,
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "Lightradiance",
+            "link": "LCL",
+            "percent": 56,
+            "hz": 3.6
+        }
+    ]
+}
