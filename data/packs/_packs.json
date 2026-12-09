@@ -16,13 +16,18 @@
         "levels": ["WaveCarried", "SoYouLikeShip", "shipchallenge"]
     },
     {
-        "name": "Green Bullet",
+        "name": "Green Bullet Pack",
         "points": 0,
         "levels": ["Green", "BreenBullet"]
     },
     {
-        "name": "RGB",
+        "name": "RGB Pack",
         "points": 0,
         "levels": ["Oceania", "Despair", "BreenBullet"]
+    },
+    {
+        "name": "Gray Pack",
+        "points": 0,
+        "levels": ["liamnoplear", "esobrad", "Tornado"]
     }
 ]
