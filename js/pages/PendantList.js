@@ -192,7 +192,7 @@ export default {
         },
     },
     async mounted() {
-        this.list = await fetchList("/data/pendant");
+        this.list = await fetchPendant();
         this.editors = await fetchEditors();
 
         if (!this.list) {
