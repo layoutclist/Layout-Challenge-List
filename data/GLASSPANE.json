@@ -1,0 +1,19 @@
+{
+    "id": 153781276,
+    "name": "GLASSPANE",
+    "author": "Featured",
+    "creators": ["Lightradiance", "cheseescaper"],
+    "verifier": "Lightradiance",
+    "verification": "https://youtu.be/Ydu-CITCE5k",
+    "percentToQualify": 50,
+    "tags": ["Timings", "Wave", "", "Cube", ""], 
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
