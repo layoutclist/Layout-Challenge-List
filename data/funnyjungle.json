@@ -1,0 +1,19 @@
+{
+    "id": 153780905,
+    "name": "funny jungle",
+    "author": "Featured",
+    "creators": ["Lumatuff"],
+    "verifier": "Lumatuff",
+    "verification": "https://youtu.be/6V1ACXrtrX0?is=vAmX6BmjnDkRr8YG",
+    "percentToQualify": 50,
+    "tags": ["Tuff", "UFO"] 
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
