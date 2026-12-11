@@ -1,0 +1,19 @@
+{
+    "id": 153523134,
+    "name": "Ive Beaten",
+    "author": "Featured",
+    "creators": ["BlueST2S", "Lightradiance"],
+    "verifier": "NoXale",
+    "verification": "https://youtu.be/xfg8yaTMfuA",
+    "percentToQualify": 50,
+    "tags": ["Cube", "Timings", "Collab"], 
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999
+        }
+    ]
+}
