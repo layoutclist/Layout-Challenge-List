@@ -34,5 +34,10 @@
         "name": "Dookie and EVERYTHING Spooky Pack",
         "points": 0,
         "levels": ["cubechallenge", "Inclined", "WaveCarried", "MyAftermathFr", "Hypersurface"]
+    },
+    {
+        "name": "Devious Pack",
+        "points": 0,
+        "levels": ["Wasabireta", "Traveller", "Burritos", "ComoSeDice"]
     }
 ]
