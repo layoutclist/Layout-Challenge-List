@@ -39,5 +39,10 @@
         "name": "Devious Pack",
         "points": 0,
         "levels": ["Wasabireta", "Traveller", "Burritos", "ComoSeDice"]
-    }
+    },
+    {
+        "name": "Lumatuff Pack",
+        "points": 0,
+        "levels": ["ballwow", "funnyjungle", "MAYBEPARACOSM"]
+    }}
 ]
