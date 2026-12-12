@@ -1,48 +1,48 @@
 [
     {
         "name": "UwU Pack",
-        "points": 0,
+        "points": 25,
         "thumbnail": "/assets/pack_thumbnails/uwu_pack.png",
         "levels": ["uwuplsadoptme", "Ihopedaddylikies", "uwuursowarm", "owouwuowo"]
     },
     {
         "name": "Beater Pack",
-        "points": 0,
+        "points": 5,
         "levels": ["AChild", "AGrandma"]
     },
     {
         "name": "Ship Pack",
-        "points": 0,
+        "points": 20,
         "levels": ["WaveCarried", "SoYouLikeShip", "shipchallenge"]
     },
     {
         "name": "Green Bullet Pack",
-        "points": 0,
+        "points": 15,
         "levels": ["Green", "BreenBullet"]
     },
     {
         "name": "RGB Pack",
-        "points": 0,
+        "points": 55,
         "levels": ["Oceania", "Despair", "BreenBullet"]
     },
     {
         "name": "Gray Pack",
-        "points": 0,
+        "points": 30,
         "levels": ["liamnoplear", "esobrad", "Tornado"]
     },
     {
         "name": "Dookie and EVERYTHING Spooky Pack",
-        "points": 0,
+        "points": 25,
         "levels": ["cubechallenge", "Inclined", "WaveCarried", "MyAftermathFr", "Hypersurface"]
     },
     {
         "name": "Devious Pack",
-        "points": 0,
+        "points": 45,
         "levels": ["Wasabireta", "Traveller", "Burritos", "ComoSeDice"]
     },
     {
         "name": "Lumatuff Pack",
-        "points": 0,
+        "points": 15,
         "levels": ["ballwow", "funnyjungle", "MAYBEPARACOSM"]
     }
 ]
