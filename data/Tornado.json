@@ -12,7 +12,7 @@
         {
             "user": "Lightradiance",
             "link": "LCL",
-            "percent": 56,
+            "percent": 100,
             "hz": 3.6
         },
         {
@@ -20,6 +20,12 @@
             "link": "https://youtu.be/Jl6-fMpiTZk",
             "percent": 100,
             "hz": 3
+        }, 
+        {
+            "user": "Toothless",
+            "link": "https://youtu.be/M1Sa0Fm9Zkc?si=jUrExF8UdhHSfKGH",
+            "percent": 100,
+            "hz": 7
         }
     ]
 }
