@@ -1,0 +1,19 @@
+{
+    "id": 153912731,
+    "name": "youve beaten",
+    "author": "Rated",
+    "creators": ["BlueST2S"],
+    "verifier": "BlueST2S",
+    "verification": "https://www.youtube.com/watch?v=YcbhOTBiwYQ",
+    "percentToQualify": 50,
+    "tags": ["Cube", "Wave", "Timings"], 
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 100,
+            "hz": 999
+        }
+    ]
+}
