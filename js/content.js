@@ -166,7 +166,7 @@ export async function fetchLeaderboard() {
     const normalize = (str) =>
         (str || '').toLowerCase().replace(/\.json$/, '').replace(/[^a-z0-9]/g, '');
 
-    packs.forEach((pack) => {
+        packs.forEach((pack) => {
         if (!pack.levels?.length) return;
 
         const levelIndices = pack.levels.map((entry) => {
@@ -179,6 +179,32 @@ export async function fetchLeaderboard() {
                 );
             });
         });
+
+        if (levelIndices.some((idx) => idx === -1)) {
+            console.warn('Pack skipped (unmatched level):', pack.name, pack.levels, levelIndices);
+            return;
+        }
+
+        const totalLevelScore = levelIndices.reduce((sum, idx) => {
+            const lvl = list[idx][0];
+            return sum + score(idx + 1, 100, lvl.percentToQualify);
+        }, 0);
+        const avgPackScore = round(totalLevelScore / levelIndices.length);
+
+        Object.entries(scoreMap).forEach(([user, entry]) => {
+            const lowerUser = user.trim().toLowerCase();
+            const beatAll = levelIndices.every((idx) =>
+                beatenByLevel[idx].has(lowerUser),
+            );
+            if (beatAll) {
+                entry.packs.push({
+                    name: pack.name,
+                    score: avgPackScore,
+                });
+            }
+        });
+    });
+
 
         if (levelIndices.some((idx) => idx === -1)) {
             console.warn('Pack skipped (unmatched level):', pack.name, pack.levels, levelIndices);
