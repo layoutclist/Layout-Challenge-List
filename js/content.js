@@ -4,6 +4,7 @@ import { round, score } from './score.js';
  * Path to directory containing `_list.json` and all levels
  */
 const dir = '/data';
+const pendantDir = '/data/pendant';
 
 export async function fetchList() {
     const listResult = await fetch(`${dir}/_list.json`);
@@ -36,7 +37,6 @@ export async function fetchList() {
         return null;
     }
 }
-const pendantDir = '/data/pendant';
 
 export async function fetchPendant() {
     const listResult = await fetch(`${pendantDir}/_list.json`);
@@ -152,7 +152,7 @@ export async function fetchLeaderboard() {
         beatenByLevel.push(beatenSet);
     });
 
-    // Load packs and award bonus points for 100% pack completion
+    // Load packs and award average level score for 100% pack completion
     let packs = [];
     try {
         const packRes = await fetch(`${dir}/packs/_packs.json`);
@@ -166,7 +166,7 @@ export async function fetchLeaderboard() {
     const normalize = (str) =>
         (str || '').toLowerCase().replace(/\.json$/, '').replace(/[^a-z0-9]/g, '');
 
-        packs.forEach((pack) => {
+    packs.forEach((pack) => {
         if (!pack.levels?.length) return;
 
         const levelIndices = pack.levels.map((entry) => {
@@ -204,26 +204,6 @@ export async function fetchLeaderboard() {
             }
         });
     });
-
-
-        if (levelIndices.some((idx) => idx === -1)) {
-            console.warn('Pack skipped (unmatched level):', pack.name, pack.levels, levelIndices);
-            return;
-        }
-
-        Object.entries(scoreMap).forEach(([user, entry]) => {
-            const lowerUser = user.trim().toLowerCase();
-            const beatAll = levelIndices.every((idx) =>
-                beatenByLevel[idx].has(lowerUser),
-            );
-            if (beatAll) {
-                entry.packs.push({
-                    name: pack.name,
-                    score: Number(pack.points) || 0,
-                });
-            }
-        });
-    };
 
     // Wrap in extra Object containing the user and total score
     const res = Object.entries(scoreMap).map(([user, scores]) => {
