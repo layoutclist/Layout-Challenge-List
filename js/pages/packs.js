@@ -1,7 +1,8 @@
 import { store } from "../main.js";
 import { embed } from "../util.js";
-import { score } from "../score.js";
 import { fetchList } from "../content.js";
+import { round, score } from "../score.js";
+
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
