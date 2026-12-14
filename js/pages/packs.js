@@ -176,6 +176,18 @@ export default {
             return Number.isInteger(avg) ? avg : avg.toFixed(1);
         },
         enrichedPacks() {
+            const validLevels = resolvedLevels.filter((l) => l.index !== -1);
+            const avgPoints = validLevels.length
+                ? round(validLevels.reduce((sum, l) => sum + l.points, 0) / validLevels.length)
+                : 0;
+
+            return {
+                ...pack,
+                points: avgPoints,
+                resolvedLevels,
+                coverThumbnail,
+            };
+
             return this.packsData.map((pack) => {
                 const resolvedLevels = pack.levels.map((slug) => {
                     const target = slug.toLowerCase().trim();
