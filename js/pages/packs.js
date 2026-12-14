@@ -175,23 +175,11 @@ export default {
             const avg = sum / validRatings.length;
             return Number.isInteger(avg) ? avg : avg.toFixed(1);
         },
-        enrichedPacks() {
-            const validLevels = resolvedLevels.filter((l) => l.index !== -1);
-            const avgPoints = validLevels.length
-                ? round(validLevels.reduce((sum, l) => sum + l.points, 0) / validLevels.length)
-                : 0;
-
-            return {
-                ...pack,
-                points: avgPoints,
-                resolvedLevels,
-                coverThumbnail,
-            };
-
-            return this.packsData.map((pack) => {
-                const resolvedLevels = pack.levels.map((slug) => {
-                    const target = slug.toLowerCase().trim();
-                    const index = this.list.findIndex(([lvl, err]) => {
+           enrichedPacks() {
+            return (this.packsData || []).map((pack) => {
+                const resolvedLevels = (pack.levels || []).map((slug) => {
+                    const target = String(slug).toLowerCase().trim();
+                    const index = (this.list || []).findIndex(([lvl, err]) => {
                         const fileSlug = (lvl?.path || err || "").toLowerCase();
                         const levelName = (lvl?.name || "").toLowerCase();
                         return (
@@ -201,7 +189,7 @@ export default {
                         );
                     });
 
-                    if (index === -1 || !this.list[index][0]) {
+                    if (index === -1 || !this.list[index]?.[0]) {
                         return {
                             slug,
                             index: -1,
@@ -226,6 +214,11 @@ export default {
                     };
                 });
 
+                const validLevels = resolvedLevels.filter((l) => l.index !== -1);
+                const avgPoints = validLevels.length
+                    ? round(validLevels.reduce((sum, l) => sum + l.points, 0) / validLevels.length)
+                    : 0;
+
                 const coverThumbnail =
                     pack.thumbnail ||
                     resolvedLevels.find((l) => l.thumbnail)?.thumbnail ||
@@ -233,11 +226,13 @@ export default {
 
                 return {
                     ...pack,
-                                        resolvedLevels,
+                    points: avgPoints,
+                    resolvedLevels,
                     coverThumbnail,
                 };
             });
         },
+
         filteredPacks() {
             const q = this.searchQuery.toLowerCase().trim();
             if (!q) return this.enrichedPacks;
