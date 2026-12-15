@@ -18,6 +18,11 @@
         "role": "admin",
         "name": "<< List Admin >>",
         "link": "https://youtube.com/@The.LCList"
+    }, 
+    {
+        "role": "Spider",
+        "name": "DiamantSpider",
+        "link": "https://www.youtube.com/@DiamantSpider"
     },
     {
         "role": "helper",
@@ -28,11 +33,6 @@
         "role": "helper",
         "name": "Stainius",
         "link": "https://www.youtube.com/@The.LCList"
-    }, 
-    {
-        "role": "Spider",
-        "name": "DiamantSpider",
-        "link": "https://www.youtube.com/@DiamantSpider"
     }, 
     {
         "role": "trial",
