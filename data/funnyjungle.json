@@ -32,6 +32,12 @@
             "link": "https://youtu.be/l3j5l5IBL64",
             "percent": 100,
             "hz": 8
+        },
+        {
+            "user": "PixelSync",
+            "link": "1",
+            "percent": 100,
+            "hz": 9. 5
         }
     ]
 }
