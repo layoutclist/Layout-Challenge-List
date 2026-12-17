@@ -1,0 +1,19 @@
+{
+    "id": 153968959,
+    "name": "Unseen",
+    "author": "Rated",
+    "creators": ["Tom2808"],
+    "verifier": "Tom2808",
+    "verification": "https://youtu.be/R69biRBKJVo?si=183GpofhCTKH5Vwv",
+    "percentToQualify": 50,
+    "tags": ["Ship", "Spam"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999
+        }
+    ]
+}
