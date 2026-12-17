@@ -8,7 +8,7 @@
     {
         "name": "Beater Pack",
         "points": 5,
-        "levels": ["AChild", "AGrandma"]
+        "levels": ["AChild", "AGrandma", "aBaby"]
     },
     {
         "name": "Ship Pack",
