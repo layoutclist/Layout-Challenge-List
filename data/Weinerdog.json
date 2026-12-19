@@ -1,0 +1,19 @@
+{
+    "id": 154138092,
+    "name": "Weinerdog",
+    "author": "Featured",
+    "creators": ["EK"],
+    "verifier": "EK",
+    "verification": "https://youtu.be/oVKyQ3DnY0E",
+    "percentToQualify": 50,
+    "tags": ["Wave", "Timings"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999
+        }
+    ]
+}
