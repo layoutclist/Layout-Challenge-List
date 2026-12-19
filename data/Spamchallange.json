@@ -10,10 +10,10 @@
     "password": "Not Copyable",
     "records": [
         {
-            "user": "LCL",
-            "link": "LCL",
-            "percent": 0,
-            "hz": 999
+            "user": "EK",
+            "link": "Screenshared",
+            "percent": 100,
+            "hz": 10
         }
     ]
 }
