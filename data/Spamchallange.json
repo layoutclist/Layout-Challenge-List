@@ -1,0 +1,19 @@
+{
+    "id": 153103101,
+    "name": "Spam challange",
+    "author": "Featured",
+    "creators": ["Lumatuff"],
+    "verifier": "IanysPodar",
+    "verification": "https://youtu.be/e5HkH6Wrn_o?is=bh02cSJ9YdqMRrVz",
+    "percentToQualify": 50,
+    "tags": ["Wave", "Spam"]
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "LCL",
+            "percent": 0,
+            "hz": 999
+        }
+    ]
+}
