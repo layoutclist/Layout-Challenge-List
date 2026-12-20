@@ -1,0 +1,19 @@
+{
+    "id": ID,
+    "name": "LVLName",
+    "author": "Rating",
+    "creators": ["Creator"],
+    "verifier": "Verifier",
+    "verification": "Verification",
+    "percentToQualify": 50,
+    "tags": ["TAG"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
