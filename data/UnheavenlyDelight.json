@@ -1,0 +1,19 @@
+{
+    "id": 154244391,
+    "name": "Unheavenly Delight",
+    "author": "WTF",
+    "creators": ["Zinglarb"],
+    "verifier": "Zinglarb",
+    "verification": "https://youtu.be/uZmet2b-fas",
+    "percentToQualify": 50,
+    "tags": ["Hell", "Wave", "Spam", "Cube"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
