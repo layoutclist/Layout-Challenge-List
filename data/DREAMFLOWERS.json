@@ -6,14 +6,14 @@
     "verifier": "Woozyyeet",
     "verification": "https://youtu.be/wMXeTwU24nI",
     "percentToQualify": 50,
-    "tags": ["Dual"],
+    "tags": ["Dual", "Timings"],
     "password": "Not Copyable",
     "records": [
         {
-            "user": "LCL",
-            "link": "COMPLETION",
+            "user": "DiamantSpider",
+            "link": "https://youtu.be/vvOEudEuxhk",
             "percent": 100,
-            "hz": 10
+            "hz": 9
         }
     ]
 }
