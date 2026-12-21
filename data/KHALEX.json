@@ -9,11 +9,5 @@
     "tags": ["Timings", "Bad Song"],
     "password": "Not Copyable",
     "records": [
-                {
-            "user": "LCL",
-            "link": "LCL",
-            "percent": 0,
-            "hz": 1000
-        }
     ]
 }
