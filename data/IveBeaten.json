@@ -9,11 +9,5 @@
     "tags": ["Cube", "Timings", "Collab"], 
     "password": "Not Copyable",
     "records": [
-        {
-            "user": "LCL",
-            "link": "LCL",
-            "percent": 0,
-            "hz": 999
-        }
     ]
 }
