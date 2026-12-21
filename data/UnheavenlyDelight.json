@@ -9,11 +9,5 @@
     "tags": ["Hell", "Wave", "Spam", "Cube"],
     "password": "Not Copyable",
     "records": [
-        {
-            "user": "LCL",
-            "link": "COMPLETION",
-            "percent": 100,
-            "hz": 10
-        }
     ]
 }
