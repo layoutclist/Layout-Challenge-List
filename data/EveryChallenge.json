@@ -9,5 +9,11 @@
     "tags": ["Cube", "Timings"],
     "password": "Not Copyable",
     "records": [
+         {
+            "user": "DiamantSpider",
+            "link": "https://youtu.be/KMTZeIEWOf0",
+            "percent": 100,
+            "hz": 7
+        }
     ]
 }
