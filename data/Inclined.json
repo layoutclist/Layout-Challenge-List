@@ -73,7 +73,7 @@
             "user": "frozystaysfrozen",
             "link": "https://youtu.be/AYIBHAWiRS8",
             "percent": 100,
-            "hz": {10,10,100(1)2}
+            "hz": 1e1000
         }
     ]
 }
