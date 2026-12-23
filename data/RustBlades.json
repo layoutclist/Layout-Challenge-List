@@ -9,5 +9,11 @@
     "tags": ["Wave", "Timings"],
     "password": "Not Copyable",
     "records": [
+        {
+            "user": "NoXale",
+            "link": "https://youtu.be/SGwot8_0XsA",
+            "percent": 100,
+            "hz": 7
+        }
     ]
 }
