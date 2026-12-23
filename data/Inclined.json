@@ -68,6 +68,12 @@
             "link": "https://youtu.be/e4Oz_uCV4Lk?is=8h6JqBGJroDsw6nd", 
             "percent": 100, 
             "hz": 3.5 
+        },
+        {
+            "user": "frozystaysfrozen",
+            "link": "https://youtu.be/AYIBHAWiRS8",
+            "percent": 100,
+            "hz": {10,10,100(1)2}
         }
     ]
 }
