@@ -1,0 +1,19 @@
+{
+    "id": 154318393,
+    "name": "The Singularity",
+    "author": "Legendary",
+    "creators": ["Woozyyeet"],
+    "verifier": "Woozyyeet",
+    "verification": "https://youtu.be/u0ym-qiDits?si=9qVzIEdvG_7lcQzH",
+    "percentToQualify": 50,
+    "tags": ["Dual", "Cube"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
