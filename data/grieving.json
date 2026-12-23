@@ -158,6 +158,12 @@
             "link": "https://www.youtube.com/watch?v=V0LIGoZMgpw",
             "percent": 100,
             "hz": 3.5
+        },
+        {
+            "user": "awaboi",
+            "link": "https://youtu.be/A8LgXFA0nIU",
+            "percent": 100,
+            "hz": 10
         }
     ]
 }
