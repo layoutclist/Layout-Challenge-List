@@ -49,5 +49,10 @@
         "name": "Woozy Pack",
         "points": 45,
         "levels": ["TheSingularity", "HARD_WORK", "DREAMFLOWERS"]
+    },
+    {
+        "name": "awaboi Pack",
+        "points": 45,
+        "levels": ["Smyc3", "Unnamed46", "EveryChallenge"]
     }
 ]
