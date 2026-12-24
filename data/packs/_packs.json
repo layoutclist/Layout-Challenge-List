@@ -44,5 +44,10 @@
         "name": "Lumatuff Pack",
         "points": 15,
         "levels": ["ballwow", "funnyjungle", "MAYBEPARACOSM"]
+    },
+    {
+        "name": "Woozy Pack",
+        "points": 45,
+        "levels": ["TheSingularity", "HARD_WORK", "DREAMFLOWERS"]
     }
 ]
