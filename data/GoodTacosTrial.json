@@ -1,0 +1,19 @@
+{
+    "id": 146614010,
+    "name": "Good Tacos Trial",
+    "author": "Mythic",
+    "creators": ["Abs0lve"],
+    "verifier": "Abs0lve",
+    "verification": "https://www.youtube.com/watch?v=NIsniBapd14",
+    "percentToQualify": 50,
+    "tags": ["Cute"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
