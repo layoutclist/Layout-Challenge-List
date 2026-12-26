@@ -1,0 +1,19 @@
+{
+    "id": 154244640,
+    "name": "Abs0lve",
+    "author": "Legendary",
+    "creators": ["Abs0lve"],
+    "verifier": "Abs0lve",
+    "verification": "https://youtu.be/TWBf-kxAs44",
+    "percentToQualify": 50,
+    "tags": ["Dual"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
