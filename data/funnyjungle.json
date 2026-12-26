@@ -50,6 +50,12 @@
             "link": "https://www.youtube.com/watch?v=v347DmuaoUs",
             "percent": 100,
             "hz": 9
+        },
+                {
+            "user": "IanysPodar",
+            "link": "https://www.youtube.com/watch?v=ICyUzLDtQZQ",
+            "percent": 100,
+            "hz": 1.5
         }
     ]
 }
