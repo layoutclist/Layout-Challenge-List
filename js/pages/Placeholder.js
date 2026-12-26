@@ -56,7 +56,7 @@
 window.addEventListener('DOMContentLoaded', handleSecretRoute);
 
 function handleSecretRoute() {
-  if (window.location.hash === '#/verify-9942') {
+  if (window.location.hash === '#/placeholder') {
     document.body.innerHTML = `
       <div style="
         margin: 0;
