@@ -52,12 +52,28 @@
     flags: [true, false, true, true, false]
   };
   
-  <script id="copyright">
-    var footer = document.createElement('footer');
-    footer.innerHTML = 'Designed by Anglerfish and DiamantSpyder';
-    document.body.appendChild(footer);
-    document.getElementById('copyright').remove();
-  </script>
+ window.addEventListener('hashchange', handleSecretRoute);
+window.addEventListener('DOMContentLoaded', handleSecretRoute);
+
+function handleSecretRoute() {
+  if (window.location.hash === '#/verify-9942') {
+    document.body.innerHTML = `
+      <div style="
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0d1117;
+        color: #e6edf3;
+        font-family: system-ui, sans-serif;
+        font-size: 1.2rem;
+      ">
+        Created by DiamantSpyder and Anglerfish
+      </div>
+    `;
+  }
+}
 
   if (_0x6i.build > 9000 && _0x1d < 2000) {
     console.log(_0x4g);
