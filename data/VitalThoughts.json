@@ -1,0 +1,19 @@
+{
+    "id": 144788480,
+    "name": "Vital Thoughts",
+    "author": "Epic",
+    "creators": ["Abs0lve"],
+    "verifier": "Abs0lve",
+    "verification": "https://youtu.be/yzpCESWpUd0",
+    "percentToQualify": 50,
+    "tags": ["Peak"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
