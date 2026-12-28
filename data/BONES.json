@@ -1,0 +1,19 @@
+{
+    "id": 154645240,
+    "name": "BONES",
+    "author": "Legendary",
+    "creators": ["Woozyyeet"],
+    "verifier": "Woozyyeet",
+    "verification": "https://youtu.be/L7kIsnOVL_4",
+    "percentToQualify": 50,
+    "tags": ["Bone"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
