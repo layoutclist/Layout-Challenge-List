@@ -1,0 +1,19 @@
+{
+    "id": 154647322,
+    "name": "Not Aquamarine",
+    "author": "Rated",
+    "creators": ["BadEggSmphony"],
+    "verifier": "BadEggSmphony",
+    "verification": "https://youtu.be/qIqwZimWCJI",
+    "percentToQualify": 50,
+    "tags": ["Wave"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
