@@ -1,0 +1,19 @@
+{
+    "id": 154742648,
+    "name": "Katamari",
+    "author": "SMASH",
+    "creators": ["awaboi"],
+    "verifier": "awaboi",
+    "verification": "https://youtu.be/k2uttSlb8n4",
+    "percentToQualify": 50,
+    "tags": ["Dual"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
