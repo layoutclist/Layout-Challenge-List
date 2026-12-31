@@ -1,0 +1,19 @@
+{
+    "id": 154794152,
+    "name": "Ship Challange II",
+    "author": "Featured",
+    "creators": ["IanysPodar"],
+    "verifier": "IanysPodar",
+    "verification": "https://www.youtube.com/watch?v=SMYRm9mBKDk",
+    "percentToQualify": 50,
+    "tags": ["S.H.I.P"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
