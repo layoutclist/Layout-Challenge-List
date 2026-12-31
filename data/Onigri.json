@@ -1,0 +1,19 @@
+{
+    "id": 154848839,
+    "name": "Onigri",
+    "author": "Legendary",
+    "creators": ["awaboi"],
+    "verifier": "awaboi",
+    "verification": "https://youtu.be/9Umq71z8dZo",
+    "percentToQualify": 50,
+    "tags": ["Awaboi"],
+    "password": "Not Copyable",
+    "records": [
+        {
+            "user": "LCL",
+            "link": "COMPLETION",
+            "percent": 100,
+            "hz": 10
+        }
+    ]
+}
